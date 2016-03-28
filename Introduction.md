@@ -20,10 +20,8 @@ This pattern lends itself to a familiar architecture. The UI-pages and content s
 
 ![](http://i.imgur.com/iB2Q2Ax.png)
 
-Taking this a step further, we can architect our extensions around React for our UI components, and Redux for our application state store. This package aims to make this extremely simple.
+Taking this a step further, we can architect our extensions around React for our UI components, and Redux for our application state store. 
 
 ### react-chrome-redux
-
-TBC
 
 ![](http://i.imgur.com/KJiwWmf.png)
