@@ -1,1 +1,1 @@
-[Back to home](https://github.com/tshaddix/react-chrome-redux/wiki)
+[Go to wiki home page](https://github.com/tshaddix/react-chrome-redux/wiki)
