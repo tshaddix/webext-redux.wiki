@@ -1,1 +1,1 @@
-Welcome to the react-chrome-redux wiki!
+* [Introduction](https://github.com/tshaddix/react-chrome-redux/wiki/Introduction)
