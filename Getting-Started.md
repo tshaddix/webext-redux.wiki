@@ -10,7 +10,7 @@ npm install --save react-chrome-redux
 
 As described in the [introduction](https://github.com/tshaddix/react-chrome-redux/wiki/Introduction#react-chrome-redux), there are two pieces to a basic implementation of this package.
 
-### 1. Add the proxy store to a UI Component, such as a popup
+### 1. Add the *Proxy Store* to a UI Component, such as a popup
 
 ```js
 // popover.js
