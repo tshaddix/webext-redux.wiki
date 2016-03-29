@@ -165,3 +165,7 @@ wrapStore(store, {
   dispatchResponder: reduxPromiseResponder
 });
 ```
+
+-----------------------------------------
+
+Want to get into the nitty gritty? Head over to the [API docs](https://github.com/tshaddix/react-chrome-redux/wiki/API).
