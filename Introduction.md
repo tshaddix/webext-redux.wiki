@@ -34,4 +34,4 @@ A *Proxy Store* implements the exact API of a [Redux store](http://redux.js.org/
 
 **`wrapStore()`**
 
-The `wrapStore` function is used to wrap the Redux store in the background page with all of the listeners and event handlers needed to communicate with the **Proxy Store's** running in the UI Components. It does this by working with the [Message Passing](https://developer.chrome.com/extensions/messaging) described earlier, sending state updates and receiving actions from **Proxy Stores**.
+The `wrapStore` function is used to wrap the Redux store in the background page with all of the listeners and event handlers needed to communicate with the *Proxy Stores* running in the UI Components. It does this by working with the [Message Passing](https://developer.chrome.com/extensions/messaging) described earlier, sending state updates and receiving actions from *Proxy Stores*.
