@@ -52,3 +52,5 @@ That's it! The dispatches called from UI component will find their way to the ba
 -------------------------------
 
 The setup above handles basic actions and state updates. To handle more complex async actions and action responses, check out [Advanced Usage](https://github.com/tshaddix/react-chrome-redux/wiki/Advanced-Usage).
+
+If you want to dive into the details of each component, check out the [API](https://github.com/tshaddix/react-chrome-redux/wiki/API).
