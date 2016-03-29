@@ -38,6 +38,4 @@ The `wrapStore` function is used to wrap the Redux store in the background page 
 
 ---------------------------------
 
-## Next
-
 Now that you've got the core idea, you're ready to [Get Started](https://github.com/tshaddix/react-chrome-redux/wiki/Getting-Started).
