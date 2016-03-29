@@ -87,7 +87,7 @@ const middleware = [
 
 Now, when your Redux store sees an action of `GET_SESSION`, it will run our `getSession()` alias in our aliases file and return the result as the new action.
 
-The nice thing about doing this through a middleware is that you can run it with other packages such as `react-thunk`. Your alias can return a function to run instead of an action object, and everything will proceed as normal.
+The nice thing about doing this through a middleware is that you can run it with other packages such as [redux-thunk](https://github.com/gaearon/redux-thunk). Your alias can return a function to run instead of an action object, and everything will proceed as normal.
 
 ## Action Responses
 
@@ -126,7 +126,7 @@ class App extends Component {
 }
 ```
 
-As you can quickly tell, this is really nice for making UI updates for error/success messages or pending states. By default, this is done by calling a simple `Promise.resolve()` on the dispatch result in the background and responding with an object of `{error, value}` based on rejection or resolution.
+This is really nice for making UI updates for error/success messages or pending states. By default, this is done by calling a simple `Promise.resolve()` on the dispatch result in the background and responding with an object of `{error, value}` based on rejection or resolution.
 
 What if you don't return promises from your dispatches? Or what if those promises are hidden away in somewhere in the payload? You can pass in a `dispatchResponder` to your store wrapper when calling `wrapStore` to take care of that:
 
