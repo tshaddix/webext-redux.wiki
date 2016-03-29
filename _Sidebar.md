@@ -6,4 +6,4 @@
 
 ## Extras
 
-[Talk at SoCal React](https://www.youtube.com/watch?v=k88OIWJENgE)
+* [Talk at SoCal React](https://www.youtube.com/watch?v=k88OIWJENgE)
