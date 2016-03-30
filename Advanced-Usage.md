@@ -91,9 +91,8 @@ The nice thing about doing this through a middleware is that you can run it with
 
 ## Action Responses
 
-### `dispatchResponder`
-
 It's a common practice to have Redux dispatches return promises with something like `redux-thunk`. This package provides a way to simulate this behavior by providing a `dispatchResponder` in the store wrapper for the background page.
+### `dispatchResponder`
 
 When an action is dispatched from a UI Component, it will return a promise that will resolve/reject with a response from the background page:
 
@@ -165,6 +164,35 @@ wrapStore(store, {
   dispatchResponder: reduxPromiseResponder
 });
 ```
+
+## Initializing UI Components
+
+By default, the *Proxy Store* state is an empty object (`{}`). This can lead to issues if you are expecting your UI Component to have the same state as your background page on load. The load process is:
+
+```
+Initialize Proxy Store ===> Create long-lived connection ===> Receive background state ===> Proxy Store now in-sync (same state as background)
+```
+
+It's possible to render your application after this process is complete (ensuring the *Proxy Store* is in-sync with the background store). In [#5](https://github.com/tshaddix/react-chrome-redux/issues/5), [nhardy](https://github.com/nhardy) suggests the following pattern in UI Components:
+
+```js
+import {Store} from 'react-chrome-redux';
+
+const store = new Store({
+  portName: 'MY_APP'
+});
+
+const unsubscribe = store.subscribe(() => {
+   unsubscribe(); // make sure to only fire once
+   render(
+    <Provider store={store}>
+      <App/>
+    </Provider>
+    , document.getElementById('app'));
+});
+```
+
+This pattern will listen for the first state change event (when the background and *Proxy Store* are synced) before rendering the application.
 
 -----------------------------------------
 
