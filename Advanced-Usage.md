@@ -4,7 +4,7 @@ There is often the need to have complex or asynchronous action handling in apps.
 
 ### `alias`
 
-`alias` is a simple middleware which can map actions to new actions. This is useful for asynchronous actions, where the async action handling needs to take place in the background page, but it kicked off by an action from a UI Component.
+`alias` is a simple middleware which can map actions to new actions. This is useful for asynchronous actions, where the async action handling needs to take place in the background page, but is kicked off by an action from a UI Component.
 
 For example, let's say you want to get the current session in your UI components when your component mounts. Let's start by firing off a simple action `GET_SESSION`.
 
