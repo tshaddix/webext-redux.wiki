@@ -77,7 +77,7 @@ import {alias} from 'react-chrome-redux';
 import aliases from '../aliases';
 
 const middleware = [
-  alias(aliases),
+  alias(aliases),  // this should always be the first middleware
   // whatever middleware you want (like redux-thunk)
 ];
 
