@@ -101,7 +101,7 @@ When an action is dispatched from a UI Component, it will return a promise that 
 const getSession = () => {
   const data = {
     type: ACTION_GET_SESSION,
-    payload: {}
+    payload: {} //payload is the data/object that is resolved by the promise
   };
 
   return data;
