@@ -85,7 +85,7 @@ const middleware = [
 
 ```
 
-Now, when your Redux store sees an action of `GET_SESSION`, it will run our `getSession()` alias in our aliases file and return the result as the new action.
+Now, when your Redux store sees an action of `GET_SESSION`, it will run our `getSession()` alias in our aliases file and return the result as the new action. **Note: When generating new actions in your alias, you should use a different action type than the one you are aliasing! Using the same type will result in an infinite loop as every aliased action will just be re-caught by your alias.**
 
 The nice thing about doing this through a middleware is that you can run it with other packages such as [redux-thunk](https://github.com/gaearon/redux-thunk). Your alias can return a function to run instead of an action object, and everything will proceed as normal.
 
