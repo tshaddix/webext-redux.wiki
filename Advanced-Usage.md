@@ -165,6 +165,48 @@ wrapStore(store, {
 });
 ```
 
+### How does this work under the hood?
+The action dispatched to the proxy store in the content script or popup is dispatched to the background store using the following function:
+
+```js
+dispatch(data) {
+    return new Promise((resolve, reject) => {
+      this.serializedMessageSender(
+        this.extensionId,
+        {
+          type: DISPATCH_TYPE,
+          portName: this.portName,
+          payload: data
+        }, null, (resp) => {
+          const {error, value} = resp;
+
+          if (error) {
+            const bgErr = new Error(`${backgroundErrPrefix}${error}`);
+
+            reject(assignIn(bgErr, error));
+          } else {
+            resolve(value && value.payload);
+          }
+        });
+    });
+  }
+```
+The proxy store sends a message to the original store through the `chrome.runtime.sendMessage` api ([details](https://developer.chrome.com/extensions/runtime#method-sendMessage)). The response from the background store has to be a promise which resolves to an `{error, value}` object. If the `value` is not null, it has to have a `payload` property which is finally used to resolve the promise returned by the dispatch method of the proxy store. In cases where the dispatch method of your original store returns a promise which resolves to an object with a different form or it simply returns an object synchronously, you have to use the `reduxPromiseResponder` method as described above to ensure that the final response send to the proxy store is a promise of the form described above. See an example below: 
+
+```js
+// dispatchResult is the return value of the dispatch method in the background store
+export default (dispatchResult, send) => {
+  return Promise
+          .resolve(dispatchResult)
+          .then(res => {
+            // resolve(value && value.payload); is used by the promise in the content script store dispatch
+            return send({ error: null, value: {payload: res} });
+          })
+          .catch(error => send({error, value: null}))
+}
+``` 
+In the proxy store, the dispatch function would return a promise which resolves with `res` or rejects with `error`. 
+
 ## Initializing UI Components
 
 By default, the *Proxy Store* state is an empty object (`{}`). This can lead to issues if you are expecting your UI Component to have the same state as your background page on load. The load process is:
