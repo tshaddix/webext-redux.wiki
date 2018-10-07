@@ -125,7 +125,7 @@ class App extends Component {
 }
 ```
 
-This is really nice for making UI updates for error/success messages or pending states. By default, this is done by calling a simple `Promise.resolve()` on the dispatch result in the background and responding with an object of `{error, value}` based on rejection or resolution. Your aliases file would like this:
+This is really nice for making UI updates for error/success messages or pending states. By default, this is done by calling a simple `Promise.resolve()` on the dispatch result in the background and responding with an object of `{error, value}` based on rejection or resolution. Your aliases file would look like this:
 ```js
 // aliases.js
 
