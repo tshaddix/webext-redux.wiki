@@ -125,7 +125,21 @@ class App extends Component {
 }
 ```
 
-This is really nice for making UI updates for error/success messages or pending states. By default, this is done by calling a simple `Promise.resolve()` on the dispatch result in the background and responding with an object of `{error, value}` based on rejection or resolution.
+This is really nice for making UI updates for error/success messages or pending states. By default, this is done by calling a simple `Promise.resolve()` on the dispatch result in the background and responding with an object of `{error, value}` based on rejection or resolution. Your aliases file would like this:
+```js
+// aliases.js
+
+const getSession = (orginalAction) => {
+    return (dispatch, getState) => {
+        originalAction.payload = getState().session[originalAction._sender.tab.id];
+        return originalAction;
+    }
+};
+
+export default {
+  'GET_SESSION': getSession // the action to proxy and the new action to call
+};
+```
 
 What if you don't return promises from your dispatches? Or what if those promises are hidden away somewhere in the payload? You can pass in a `dispatchResponder` to your store wrapper when calling `wrapStore` to take care of that:
 
