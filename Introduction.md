@@ -22,7 +22,7 @@ This pattern lends itself to a familiar architecture. The UI-pages and content s
 
 Taking this a step further, we can architect our extensions around React for our UI components, and Redux for our application state store. 
 
-### react-chrome-redux
+### webext-redux
 
 This package provides the utilities to build Chrome Extensions as described above. It does this through two primary utilities: a *Proxy Store* and a `wrapStore()` function.
 
