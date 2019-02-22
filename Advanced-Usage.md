@@ -72,7 +72,7 @@ export default {
 Then you just include it in your middleware for Redux:
 
 ```js
-import {alias} from 'react-chrome-redux';
+import {alias} from 'webext-redux';
 
 import aliases from '../aliases';
 
@@ -229,14 +229,12 @@ By default, the *Proxy Store* state is an empty object (`{}`). This can lead to 
 Initialize Proxy Store ===> Create long-lived connection ===> Receive background state ===> Proxy Store now in-sync (same state as background)
 ```
 
-It's possible to render your application after this process is complete (ensuring the *Proxy Store* is in-sync with the background store). In [#5](https://github.com/tshaddix/react-chrome-redux/issues/5), [nhardy](https://github.com/nhardy) suggests the following pattern in UI Components:
+It's possible to render your application after this process is complete (ensuring the *Proxy Store* is in-sync with the background store). In [#5](https://github.com/tshaddix/webext/issues/5), [nhardy](https://github.com/nhardy) suggests the following pattern in UI Components:
 
 ```js
-import {Store} from 'react-chrome-redux';
+import {Store} from 'webext-redux';
 
-const store = new Store({
-  portName: 'MY_APP'
-});
+const store = new Store();
 
 const unsubscribe = store.subscribe(() => {
    unsubscribe(); // make sure to only fire once
@@ -252,4 +250,4 @@ This pattern will listen for the first state change event (when the background a
 
 -----------------------------------------
 
-Want to get into the nitty gritty? Head over to the [API docs](https://github.com/tshaddix/react-chrome-redux/wiki/API).
+Want to get into the nitty gritty? Head over to the [API docs](https://github.com/tshaddix/webext-redux/wiki/API).
