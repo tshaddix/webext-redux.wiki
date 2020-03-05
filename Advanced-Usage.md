@@ -129,7 +129,7 @@ This is really nice for making UI updates for error/success messages or pending 
 ```js
 // aliases.js
 
-const getSession = (orginalAction) => {
+const getSession = (originalAction) => {
     return (dispatch, getState) => {
         originalAction.payload = getState().session[originalAction._sender.tab.id];
         return originalAction;
