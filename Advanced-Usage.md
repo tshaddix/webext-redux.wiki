@@ -232,7 +232,7 @@ The *Proxy Store* state starts as an empty object (`{}`). This can lead to issue
 
 To avoid this, use the `store.ready()` function:
 
-```
+```js
 store.ready().then(() => {
   // The store implements the same interface as Redux's store
   // so you can use tools like `react-redux` no problem!
