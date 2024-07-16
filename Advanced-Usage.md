@@ -174,7 +174,7 @@ const reduxPromiseResponder = (dispatchResult, send) => {
 
 // Add responder to store
 wrapStore(store, {
-  portName: 'MY_APP',
+  channelName: 'MY_APP',
   dispatchResponder: reduxPromiseResponder
 });
 ```
@@ -189,7 +189,7 @@ dispatch(data) {
         this.extensionId,
         {
           type: DISPATCH_TYPE,
-          portName: this.portName,
+          channelName: this.channelName,
           payload: data
         }, null, (resp) => {
           const {error, value} = resp;
@@ -223,30 +223,26 @@ In the proxy store, the dispatch function would return a promise which resolves 
 
 ## Initializing UI Components
 
-By default, the *Proxy Store* state is an empty object (`{}`). This can lead to issues if you are expecting your UI Component to have the same state as your background page on load. The load process is:
+The *Proxy Store* state starts as an empty object (`{}`). This can lead to issues if you are expecting your UI Component to have the same state as your background page on load. The load process is:
+
+1. Initialize Proxy Store 
+2. Create long-lived connection
+3. Receive background state
+4. Proxy Store now in-sync (same state as background)
+
+To avoid this, use the `store.ready()` function:
 
 ```
-Initialize Proxy Store ===> Create long-lived connection ===> Receive background state ===> Proxy Store now in-sync (same state as background)
-```
-
-It's possible to render your application after this process is complete (ensuring the *Proxy Store* is in-sync with the background store). In [#5](https://github.com/tshaddix/webext/issues/5), [nhardy](https://github.com/nhardy) suggests the following pattern in UI Components:
-
-```js
-import {Store} from 'webext-redux';
-
-const store = new Store();
-
-const unsubscribe = store.subscribe(() => {
-   unsubscribe(); // make sure to only fire once
-   render(
+store.ready().then(() => {
+  // The store implements the same interface as Redux's store
+  // so you can use tools like `react-redux` no problem!
+  render(
     <Provider store={store}>
       <App/>
     </Provider>
     , document.getElementById('app'));
 });
 ```
-
-This pattern will listen for the first state change event (when the background and *Proxy Store* are synced) before rendering the application.
 
 -----------------------------------------
 
